@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive to 1,000: a first-users plan for Bengaluru</title>
+<style>
+:root{--night:#10131c;--road:#39415a;--panel:#191e2b;--line:#333b50;--ink:#f3efe6;--soft:#aeb4c4;--lamp:#ffc65c;--done:#6fe0b4;--paper:#f6f0df;--print:#2b2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2.7rem)}h2{font-size:1.5rem}
+p{margin:.5rem 0;max-width:66ch}
+.soft{color:var(--soft)}
+header,main>section{max-width:1240px;margin:0 auto;padding:1.4rem 1.2rem}
+.stage{position:relative;height:min(74vh,720px);min-height:460px;border-block:1px solid var(--line);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.bill{position:absolute;right:1.2rem;top:1.2rem;width:270px;background:var(--paper);color:var(--print);padding:1rem 1rem 1.3rem;font:13px/1.55 Consolas,"Courier New",monospace;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.bill b{display:block;font-size:14px;margin-bottom:.3rem;overflow-wrap:anywhere}
+.bill div{display:flex;justify-content:space-between;gap:.6rem}
+.bill .sum{border-top:1px dashed #8b8574;margin-top:.4rem;padding-top:.4rem;font-weight:700}
+.bill.print{animation:print .5s steps(9)}
+@keyframes print{from{transform:translateY(-105%)}}
+.dash{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;padding:.8rem 1.2rem;background:rgba(16,19,28,.93);border-top:1px solid var(--line)}
+.odo{display:flex;gap:3px}
+.odo span{width:34px;height:48px;overflow:hidden;background:#05070b;border:1px solid #454d63;border-radius:4px;font:600 32px/46px Consolas,monospace;text-align:center}
+.odo i{display:block;font-style:normal;transition:transform .7s ease-out}
+.odo i em{display:block;height:46px;font-style:normal}
+.gauge{font-variant-numeric:tabular-nums}.gauge small{display:block;color:var(--soft);font-size:.8rem}
+.gauge strong{font-size:1.15rem;font-weight:600}
+.go{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:#252c3e;border:1px solid #4a536b;border-radius:7px;padding:.5rem .9rem;cursor:pointer;min-height:42px}
+button:hover{border-color:var(--lamp)}button.main{background:var(--lamp);border-color:var(--lamp);color:#241a05;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.key{position:absolute;left:1.2rem;top:1rem;font-size:.86rem;color:var(--soft);background:rgba(16,19,28,.8);padding:.5rem .7rem;border-radius:7px}
+.key span{display:block}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.5rem}
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem 1.8rem;margin-top:1rem}
+label{display:block}label output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--lamp);height:28px}
+.verdict{font-size:1.15rem;border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}
+.verdict strong{color:var(--lamp);font-weight:600}
+.scroll{overflow-x:auto;max-height:430px;border:1px solid var(--line);border-radius:7px;margin-top:.8rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.45rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);font-weight:600}
+td:nth-child(2),th:nth-child(2){text-align:left;white-space:normal;min-width:210px}
+tr.been td{color:var(--done)}
+td button{padding:.2rem .6rem;min-height:32px}
+.bars{display:grid;gap:.45rem;margin-top:1rem;max-width:760px}
+.bars div{display:grid;grid-template-columns:150px 1fr;gap:.8rem;align-items:center}
+.bars u{display:block;text-decoration:none;background:var(--lamp);height:20px;border-radius:0 4px 4px 0;min-width:2px}
+.bars span{display:flex;gap:.6rem;align-items:center;white-space:nowrap}
+a{color:var(--lamp)}
+@media(max-width:700px){.stage{height:auto;min-height:0;display:flex;flex-direction:column}.stage canvas{position:relative;height:360px;flex:none}.dash,.bill{position:static}.bill{width:auto;margin:.8rem 1.2rem;order:3}.go{margin-left:0}.key{display:none}.bars div{grid-template-columns:96px 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Where would a car app find its first 1,000 owners?</h1>
+<p>Only about 1 car owner in <span id="onein"></span> has a service in any given week, but most have an old bill at home. So park at a big apartment complex and ask people to <strong>bring their last service bill</strong> for a free check. Drive the route and see how far that gets you.</p>
+</header>
+<main>
+<div class="stage" id="stage">
+<canvas id="map" role="img" aria-label="Night map of Bengaluru. Each glowing circle is a cluster of tall apartment blocks. The list of stops below offers the same actions."></canvas>
+<div class="key"><span><i style="background:var(--lamp)"></i>Tall apartment cluster: click one to drive there</span><span><i style="background:var(--done)"></i>Already visited</span></div>
+<div class="bill" id="bill" aria-live="polite"></div>
+<div class="dash">
+<div><div class="odo" id="odo" role="img"></div></div>
+<div class="gauge"><small>Weekend</small><strong id="gw"></strong></div>
+<div class="gauge"><small>Stops</small><strong id="gs"></strong></div>
+<div class="gauge"><small>Driven</small><strong id="gk"></strong></div>
+<div class="gauge"><small id="rlabel">Planner, same stops</small><strong id="gr"></strong></div>
+<div class="go"><button class="main" id="next">Drive to next stop</button><button id="auto">Autopilot</button><button id="reset">Start again</button></div>
+</div>
+</div>
+<section>
+<h2>Change the guesses</h2>
+<p class="soft">Nobody knows these numbers yet, so they are guesses. Move one and the route is planned again.</p>
+<div class="tune" id="tune"></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+<section>
+<h2>Turnout matters most</h2>
+<p class="soft">Fewest stops to reach 1,000 users, by the share of car owners who bring a bill. The other guesses stay as you set them.</p>
+<div class="bars" id="bars"></div>
+<p id="advice"></p>
+</section>
+<section>
+<h2>The stops</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Stop</th><th>Apartment cluster</th><th>Cars (est.)</th><th>New users</th><th>Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="soft">
+<h2 style="color:var(--ink)">What is real and what is guessed</h2>
+<p><strong>Real:</strong> roads, lakes, buildings and floor counts, from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL). The 1.3 services a year comes from <a href="https://carq.ai">carq.ai</a>, which calls its own figures directional.</p>
+<p><strong>Guessed:</strong> flats per floor, cars per flat, turnout, sign-ups and referrals. Only blocks with a mapped height of 8 floors or more are counted, so real complexes are missing. Parking, permission from residents' associations and one-way streets are not modelled.</p>
+<p>An independent project, not connected to CarQ.</p>
+</section>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kx=111.32*Math.cos(12.98*Math.PI/180),ky=110.57;
+const cfg=JSON.parse(JSON.stringify(D.cfg));
+const P=D.pockets.map((p,i)=>({i,x:(p[0]-D.origin[0])/D.unit,y:(p[1]-D.origin[1])/D.unit,lon:p[0],lat:p[1],floors:p[2],blocks:p[3],name:p[4]||'Unnamed towers',node:p[5]}));
+/* roads */
+const near=Array.from({length:D.nodes.length/2},()=>[]);
+D.edges.forEach((e,k)=>{near[e[0]].push([e[1],e[2],k]);near[e[1]].push([e[0],e[2],k])});
+const memo=new Map();
+function from(s){
+ if(memo.has(s))return memo.get(s);
+ const d=new Float64Array(near.length).fill(Infinity),via=new Int32Array(near.length).fill(-1),h=[[0,s]];d[s]=0;
+ while(h.length){
+  const top=h[0],last=h.pop();
+  if(h.length){let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[c][0]>=last[0])break;h[i]=h[c];i=c}h[i]=last}
+  const[g,n]=top;if(g>d[n])continue;
+  for(const[t,l,k]of near[n])if(g+l<d[t]){d[t]=g+l;via[t]=k;let i=h.length;h.push(0);while(i){const q=(i-1)>>1;if(h[q][0]<=d[t])break;h[i]=h[q];i=q}h[i]=[d[t],t]}
+ }
+ const r={d,via};memo.set(s,r);return r}
+function route(a,b){
+ const{via}=from(a),parts=[];let n=b;
+ while(n!==a){const e=D.edges[via[n]],l=[];for(let i=0;i<e[4].length;i+=2)l.push([e[4][i],e[4][i+1]]);
+  if(e[1]!==n)l.reverse();parts.push(l);n=e[0]===n?e[1]:e[0]}
+ return parts.reverse().flat()}
+const flatKm=(a,b)=>Math.hypot((a.lon-b.lon)*kx,(a.lat-b.lat)*ky);
+const startNode=(()=>{let b=0,m=1e9;const x=(cfg.start[0]-D.origin[0])/D.unit,y=(cfg.start[1]-D.origin[1])/D.unit;for(let i=0;i<near.length;i++){const q=Math.hypot((D.nodes[2*i]-x)*kx,(D.nodes[2*i+1]-y)*ky);if(q<m){m=q;b=i}}return b})();
+/* the same rules as plan.py */
+const cap=()=>Math.floor(cfg.stall.people*cfg.stall.hours*60/cfg.stall.minutes_per_bill+1e-9);
+const carsOf=p=>p.floors*cfg.homes.flats_per_floor*cfg.homes.cars_per_flat;
+const billsOf=(p,t=cfg.owners.turnout)=>Math.min(carsOf(p)*t,cap());
+const usersOf=(p,t)=>billsOf(p,t)*cfg.owners.join*(1+cfg.owners.referral);
+const usable=()=>P.filter(p=>carsOf(p)>=cfg.homes.smallest_pocket_cars-1e-9).sort((a,b)=>usersOf(b)-usersOf(a)||carsOf(b)-carsOf(a)||a.i-b.i);
+function makePlan(visited,at,total){
+ const u=usable(),lim=cfg.stall.day_trip_km,left=new Set(u.filter(p=>!visited.has(p.i)));
+ const nb=new Map(u.map(p=>{const d=from(p.node).d;return[p,u.filter(q=>flatKm(p,q)<=lim&&d[q.node]<=lim)]}));
+ const out=[];
+ while(left.size&&total<cfg.goal){
+  let best=null,bu=-1,bc=-1;
+  for(const p of u){if(!left.has(p))continue;const t=[];for(const q of nb.get(p)){if(left.has(q))t.push(q);if(t.length===cfg.stall.per_weekend)break}
+   const s=+t.reduce((a,q)=>a+usersOf(q),0).toFixed(6),c=t.reduce((a,q)=>a+carsOf(q),0);if(s>bu||(s===bu&&c>bc)){best=t;bu=s;bc=c}}
+  best.forEach(q=>left.delete(q));
+  while(best.length&&total<cfg.goal){const d=from(at).d;best.sort((a,b)=>d[a.node]-d[b.node]||a.i-b.i);const p=best.shift();total+=usersOf(p);out.push({p,km:d[p.node],users:usersOf(p),total});at=p.node}
+ }
+ return out}
+function fewest(t){let s=0,n=0;const u=P.filter(p=>carsOf(p)>=cfg.homes.smallest_pocket_cars-1e-9).map(p=>usersOf(p,t)).sort((a,b)=>b-a);for(const x of u){s+=x;n++;if(s>=cfg.goal)return n}return null}
+/* trip state */
+let S,full,ahead,auto=false,drive=null;
+function fresh(){S={seen:new Map(),at:startNode,users:0,km:0,log:[]};full=makePlan(new Set(),startNode,0);ahead=full.slice()}
+function replan(){ahead=makePlan(S.seen,S.at,S.users)}
+/* map */
+const cv=$('map'),g=cv.getContext('2d'),W=3800,H=3600,K=.68,world=document.createElement('canvas');world.width=W*K;world.height=H*K;
+const wx=x=>x*K,wy=y=>(H-y)*K;
+(()=>{const w=world.getContext('2d');w.fillStyle='#10131c';w.fillRect(0,0,world.width,world.height);
+ w.fillStyle='#1b2b42';for(const l of D.lakes){w.beginPath();for(let i=0;i<l.length;i+=2)w.lineTo(wx(l[i]),wy(l[i+1]));w.fill()}
+ w.lineCap=w.lineJoin='round';
+ for(const big of[0,1]){w.strokeStyle=big?'#7e8bb3':'#4a5474';w.lineWidth=big?2.6:1.3;w.beginPath();for(const e of D.edges)if(e[3]===big){const l=e[4];w.moveTo(wx(l[0]),wy(l[1]));for(let i=2;i<l.length;i+=2)w.lineTo(wx(l[i]),wy(l[i+1]))}w.stroke()}
+ w.fillStyle='rgba(255,214,140,.5)';for(let i=0;i<D.lights.length;i+=2)w.fillRect(wx(D.lights[i])-.7,wy(D.lights[i+1])-.7,1.5,1.5)})();
+const at=n=>[D.nodes[2*n],D.nodes[2*n+1]];
+let car={x:at(startNode)[0],y:at(startNode)[1],a:0},cam=null,vw=0,vh=0,hover=null;
+function fit(){const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);vw=r.width;vh=r.height;cv.width=vw*q;cv.height=vh*q;g.setTransform(q,0,0,q,0,0)}
+const dashH=()=>innerWidth>700?88:0;
+function home(){const h=vh-dashH(),z=Math.min(vw/W,h/H)*1.12;return{x:W/2,y:H/2,z}}
+function sx(x){return(x-cam.x)*cam.z+vw/2}function sy(y){return(cam.y-y)*cam.z+(vh-dashH())/2}
+function draw(){
+ g.fillStyle='#10131c';g.fillRect(0,0,vw,vh);
+ g.drawImage(world,sx(0),sy(H),W*cam.z,H*cam.z);
+ const next=ahead[0]?.p;
+ for(const p of P){const c=carsOf(p),seen=S.seen.has(p.i);if(c<cfg.homes.smallest_pocket_cars&&!seen)continue;
+  const x=sx(p.x),y=sy(p.y),r=Math.max(4,Math.sqrt(c)*.24*Math.min(2,Math.sqrt(cam.z/.22)));
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=seen?'rgba(111,224,180,.8)':'rgba(255,198,92,.5)';g.fill();g.lineWidth=1.5;g.strokeStyle=seen?'#6fe0b4':'#ffc65c';g.stroke();
+  if(p===hover||p===next){g.beginPath();g.arc(x,y,r+5,0,7);g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}}
+ if(drive){g.beginPath();drive.pts.forEach((p,i)=>i?g.lineTo(sx(p[0]),sy(p[1])):g.moveTo(sx(p[0]),sy(p[1])));g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.setLineDash([7,6]);g.stroke();g.setLineDash([])}
+ const x=sx(car.x),y=sy(car.y);g.save();g.translate(x,y);g.rotate(car.a);
+ const b=g.createRadialGradient(6,0,2,6,0,74);b.addColorStop(0,'rgba(255,244,205,.75)');b.addColorStop(1,'rgba(255,244,205,0)');g.fillStyle=b;g.beginPath();g.moveTo(8,-3);g.lineTo(76,-27);g.lineTo(76,27);g.lineTo(8,3);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.roundRect(-10,-6,20,12,4);g.fill();g.fillStyle='#10131c';g.fillRect(1,-4.5,4,9);g.fillRect(-7,-4,3,8);g.fillStyle='#ff5a4d';g.fillRect(-11,-5,2,3);g.fillRect(-11,2,2,3);g.restore();
+ const tag=hover||(!drive&&next);if(tag){const t=tag.name.split(' · ')[0]+(tag===hover?'':' (next)');g.font='600 13px "Segoe UI",sans-serif';const w=g.measureText(t).width+14,tx=Math.min(vw-w-4,Math.max(4,sx(tag.x)+12)),ty=Math.max(4,sy(tag.y)-34);g.fillStyle='rgba(16,19,28,.92)';g.fillRect(tx,ty,w,24);g.fillStyle='#fff';g.fillText(t,tx+7,ty+17)}}
+const ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function go(p){
+ if(drive||S.seen.has(p.i)||S.users>=cfg.goal)return;
+ const km=from(S.at).d[p.node],pts=[...route(S.at,p.node)];if(!pts.length)pts.push(at(S.at));pts.push([p.x,p.y]);pts.unshift([car.x,car.y]);
+ const len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ drive={p,km,pts,len,t0:performance.now(),ms:still?1:Math.min(3600,900+km*170)/(auto?1.7:1),from:{...cam}};buttons();requestAnimationFrame(step)}
+function step(now){
+ if(!drive)return;const t=Math.min(1,(now-drive.t0)/drive.ms),L=drive.len.at(-1),s=ease(Math.max(0,t))*L;let i=1;while(i<drive.len.length-1&&drive.len[i]<s)i++;
+ const a=drive.pts[i-1],b=drive.pts[i],f=(s-drive.len[i-1])/((drive.len[i]-drive.len[i-1])||1);
+ car.x=a[0]+(b[0]-a[0])*f;car.y=a[1]+(b[1]-a[1])*f;if(b[0]!==a[0]||b[1]!==a[1])car.a=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);
+ const z=home().z*2.6,m=Math.min(1,t*3);cam.x+=(car.x-cam.x)*(.04+.12*m);cam.y+=(car.y-cam.y)*(.04+.12*m);cam.z+=(z-cam.z)*.06;
+ draw();if(t<1)requestAnimationFrame(step);else arrive()}
+function arrive(){
+ const{p,km}=drive;drive=null;const u=usersOf(p);S.seen.set(p.i,u);S.at=p.node;S.users+=u;S.km+=km;S.log.push({p,users:u,total:S.users});
+ if(ahead[0]?.p===p)ahead.shift();else replan();
+ bill(p,u);show();draw();
+ if(S.users>=cfg.goal||!ahead.length){auto=false;buttons();glide()}else if(auto)setTimeout(()=>auto&&!drive&&go(ahead[0].p),still?250:650)}
+function glide(){const a={...cam},b=home(),t0=performance.now();(function f(n){if(drive)return;const t=still?1:Math.min(1,(n-t0)/900),e=ease(Math.max(0,t));cam={x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:a.z+(b.z-a.z)*e};draw();if(t<1)requestAnimationFrame(f)})(t0)}
+/* words and dials */
+const n0=x=>Math.round(x).toLocaleString('en-IN'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bill(p,u){
+ const b=$('bill');b.classList.remove('print');void b.offsetWidth;
+ if(!p)b.innerHTML='<b>READY TO START</b><p style="margin:0">At each stop this slip shows how flats turn into users.</p>';
+ else{const full=carsOf(p)*cfg.owners.turnout>cap();b.innerHTML=`<b>${esc(p.name)}</b><div><span>Tall blocks</span><span>${p.blocks}</span></div><div><span>Flats (est.)</span><span>${n0(p.floors*cfg.homes.flats_per_floor)}</span></div><div><span>Cars (est.)</span><span>${n0(carsOf(p))}</span></div><div><span>Bills checked</span><span>${n0(billsOf(p))}</span></div>${full?'<div><span>Stall is full: the rest queue</span></div>':''}<div class="sum"><span>NEW USERS</span><span>${n0(u)}</span></div>`}
+ b.classList.add('print')}
+$('odo').innerHTML='<span><i>'.concat([...Array(10).keys()].map(n=>`<em>${n}</em>`).join(''),'</i></span>').repeat(4);
+function buttons(){const end=S.users>=cfg.goal||!ahead.length;$('next').disabled=!!drive||auto||end;$('next').textContent=S.users>=cfg.goal?'You reached 1,000':end?'No stops left':'Drive to next stop';$('auto').textContent=auto?'Pause':'Autopilot';$('auto').disabled=end}
+function show(){
+ const v=Math.min(9999,Math.round(S.users)),s=String(v).padStart(4,'0');$('odo').setAttribute('aria-label',v+' users so far');
+ [...$('odo').querySelectorAll('i')].forEach((e,i)=>e.style.transform=`translateY(${-46*s[i]}px)`);
+ const k=S.log.length;$('gw').textContent=Math.max(1,Math.ceil(k/cfg.stall.per_weekend));$('gs').textContent=k;$('gk').textContent=n0(S.km)+' km';$('gr').textContent=k?n0(full[Math.min(k,full.length)-1]?.total||0)+' users':'0 users';
+ const row=(o,n,been)=>`<tr class="${been?'been':''}"><td>${n}</td><td>${esc(o.p.name)}</td><td>${n0(carsOf(o.p))}</td><td>${n0(o.users)}</td><td>${n0(o.total)}</td><td>${been?'Visited':`<button data-p="${o.p.i}" aria-label="Drive to ${esc(o.p.name)}">Drive</button>`}</td></tr>`;
+ $('rows').innerHTML=S.log.map((o,i)=>row(o,i+1,1)).join('')+ahead.map((o,i)=>row(o,k+i+1,0)).join('');buttons()}
+const pc=v=>Math.round(v*100)+'%';
+const knobs=[['owners','turnout','Car owners who bring a bill',.01,.15,.01,pc],['owners','join','Of those, sign up',.3,1,.05,pc],['owners','referral','Friends each user brings',0,1,.1,v=>v.toFixed(1)],['stall','minutes_per_bill','Minutes to check a bill',4,20,1,v=>v+' min'],['stall','people','People at the stall',1,6,1,v=>v],['homes','cars_per_flat','Cars per flat',.2,1,.1,v=>v.toFixed(1)]];
+$('tune').innerHTML=knobs.map(([a,b,t,lo,hi,st],i)=>`<label>${t}<output id="o${i}"></output><input type="range" id="k${i}" min="${lo}" max="${hi}" step="${st}" value="${cfg[a][b]}"></label>`).join('');
+let wait;knobs.forEach(([a,b,,,,,f],i)=>{$('o'+i).textContent=f(cfg[a][b]);$('k'+i).addEventListener('input',e=>{cfg[a][b]=+e.target.value;$('o'+i).textContent=f(cfg[a][b]);clearTimeout(wait);wait=setTimeout(()=>restart(false),180)})});
+function words(){
+ const done=full.length&&full.at(-1).total>=cfg.goal,w=Math.ceil(full.length/cfg.stall.per_weekend);
+ $('verdict').innerHTML=done?`With these guesses, one team needs <strong>${full.length} stops over ${w} weekend${w===1?'':'s'}</strong>.`:`With these guesses, stalls <strong>never reach 1,000</strong>: every usable cluster together gives ${n0(full.at(-1)?.total||0)} users.`;
+ const list=[.02,.04,.06,.08,.1,.12].map(t=>[t,fewest(t)]),m=Math.max(...list.map(x=>x[1]||0),1);
+ $('bars').innerHTML=list.map(([t,n])=>`<div><span>${pc(t)} turn up</span><span>${n?`<u style="width:${n/m*70}%"></u>${n} stops`:'Not reachable with stalls alone'}</span></div>`).join('');
+ const a=fewest(.04),b=fewest(.08);$('advice').innerHTML=a&&b?`Doubling turnout from 4% to 8% cuts the fewest stops from <strong>${a} to ${b}</strong>. So use the first weekend to test the invitation in residents' groups, before paying for more stalls.`:`At 4% turnout, stalls alone ${a?'can':'cannot'} get there. Test the invitation before paying for more stalls.`}
+function restart(scroll){auto=false;drive=null;fresh();[car.x,car.y]=at(startNode);car.a=0;cam=home();bill();show();words();draw()}
+$('onein').textContent=Math.round(52/cfg.timing.services_per_year);
+$('next').onclick=()=>ahead[0]&&go(ahead[0].p);
+$('auto').onclick=()=>{auto=!auto;buttons();if(auto&&!drive&&ahead[0])go(ahead[0].p)};
+$('reset').onclick=()=>restart();
+$('rows').onclick=e=>{const b=e.target.closest('button');if(b&&!drive){auto=false;$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});go(P[b.dataset.p])}};
+function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,m=20;for(const p of P){if(S.seen.has(p.i)||carsOf(p)<cfg.homes.smallest_pocket_cars)continue;const q=Math.hypot(sx(p.x)-x,sy(p.y)-y);if(q<m){m=q;b=p}}return b}
+cv.addEventListener('pointermove',e=>{if(drive)return;const h=pick(e);if(h!==hover){hover=h;draw()}});
+cv.addEventListener('pointerleave',()=>{if(hover){hover=null;if(!drive)draw()}});
+cv.addEventListener('click',e=>{const p=pick(e);if(p&&!drive){auto=false;hover=null;go(p)}});
+addEventListener('resize',()=>{fit();if(!drive){cam=home();draw()}});
+fit();restart();
+window.__plan=()=>full.map(o=>[o.p.name,+o.users.toFixed(1),+o.km.toFixed(1)]);
+</script>
+</body>
+</html>
