@@ -4,9 +4,11 @@
 
 A go-to-market planner built on real map data, with a page you can drive.
 
-![Driving the route through Bengaluru](assets/drive.gif)
+### [▶ Try it live](https://harshpaswanpro.github.io/first-1000-car-owners/)
 
-**Try it:** open [`docs/index.html`](docs/index.html) in a browser. It is one file and works offline. Click a glowing apartment cluster to drive there, or switch on autopilot and watch the odometer count to 1,000.
+[![Driving the route through Bengaluru](assets/drive.gif)](https://harshpaswanpro.github.io/first-1000-car-owners/)
+
+Click a glowing apartment cluster to drive there, or switch on autopilot and watch the odometer count to 1,000. The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
 
 ## The idea
 
