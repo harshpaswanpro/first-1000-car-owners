@@ -1,0 +1,78 @@
+{
+  "places": {
+    "car_wash": 43,
+    "fuel": 715,
+    "garage": 153,
+    "homes": 13224,
+    "mall": 76,
+    "puc": 7,
+    "showroom": 269
+  },
+  "plan": {
+    "stops": 78,
+    "weekends": 20,
+    "km": 643,
+    "users": 1001.7
+  },
+  "compare": {
+    "pockets": 189,
+    "biggest_first": 72,
+    "random": 116
+  },
+  "by_turnout": {
+    "2%": {
+      "pockets": 189,
+      "biggest_first": null,
+      "random": 190
+    },
+    "4%": {
+      "pockets": 189,
+      "biggest_first": 72,
+      "random": 116
+    },
+    "6%": {
+      "pockets": 189,
+      "biggest_first": 42,
+      "random": 80
+    },
+    "8%": {
+      "pockets": 189,
+      "biggest_first": 33,
+      "random": 63
+    },
+    "10%": {
+      "pockets": 189,
+      "biggest_first": 31,
+      "random": 53
+    }
+  },
+  "half_the_minutes": {
+    "pockets": 189,
+    "biggest_first": 70,
+    "random": 114
+  },
+  "spread": {
+    "low": 30,
+    "middle": 67,
+    "high": null,
+    "never": 0.154,
+    "matters": {
+      "flats_per_floor": -0.44,
+      "cars_per_flat": -0.27,
+      "turnout": -0.62,
+      "join": -0.39,
+      "referral": -0.18,
+      "minutes_per_bill": 0.14
+    }
+  },
+  "timing": {
+    "service_this_week": 0.025,
+    "one_in": 40
+  },
+  "flats_per_floor_mapped": {
+    "blocks": 24,
+    "low": 0.2,
+    "middle": 3.9,
+    "high": 8.4
+  }
+}
