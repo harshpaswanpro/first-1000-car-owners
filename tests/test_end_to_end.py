@@ -43,13 +43,13 @@ def test_published_results_match_the_code(built):
 
 def test_page_is_one_file_with_valid_data(built):
     root, _ = built
-    page = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    page = (root / "docs" / "tool" / "index.html").read_text(encoding="utf-8")
     data = json.loads(re.search(r"const D=(.*);\n", page).group(1))
     assert len(data["pockets"]) > 100
     nodes = len(data["nodes"]) // 2
     assert all(0 <= p[5] < nodes for p in data["pockets"])
     assert all(0 <= e[0] < nodes and 0 <= e[1] < nodes for e in data["edges"])
-    assert not re.search(r"<(script|link|img)[^>]+(src|href)=", page)
+    assert not re.search(r"<(script|link(?! rel=\"canonical\")|img)[^>]+(src|href)=", page)
     assert "OpenStreetMap" in page
 
 

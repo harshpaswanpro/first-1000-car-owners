@@ -6,11 +6,15 @@
 
 A go-to-market planner built on real map data, with a page you can drive.
 
-### [▶ Try it live](https://harshpaswanpro.github.io/first-1000-car-owners/)
+### [▶ Open the stall](https://harshpaswanpro.github.io/first-1000-car-owners/) · [Open the full map](https://harshpaswanpro.github.io/first-1000-car-owners/tool/)
 
-[![Driving the route through Bengaluru](assets/drive.gif)](https://harshpaswanpro.github.io/first-1000-car-owners/)
+[![A striped stall between apartment towers, with cars waiting in line](assets/yard.jpg)](https://harshpaswanpro.github.io/first-1000-car-owners/)
 
-Click a glowing apartment cluster to drive there, or switch on autopilot and watch the odometer count to 1,000. The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
+A weekend stall between real apartment towers. Choose two improvements and see how many stops you save. The numbers come from the full tool behind it:
+
+[![Driving the route through Bengaluru](assets/drive.gif)](https://harshpaswanpro.github.io/first-1000-car-owners/tool/)
+
+Click a glowing apartment cluster to drive there, or switch on autopilot and watch the odometer count to 1,000. The full tool is one file, [`docs/tool/index.html`](docs/tool/index.html), so it also works offline.
 
 ## The idea
 
@@ -78,7 +82,7 @@ pytest
 | [`results/stops.csv`](results/stops.csv) | The stop list: weekend, cluster, estimated cars, distance and users |
 | [`results/summary.json`](results/summary.json) | Every number in this README |
 | `results/simulation.csv` | The 2,000 runs |
-| `docs/index.html` | The page |
+| `docs/tool/index.html` | The page |
 
 With Docker: `docker build -t firstusers . && docker run firstusers`
 
@@ -91,3 +95,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 An independent project, not connected to CarQ.
 
 **[See all my projects](https://harshpaswanpro.github.io/)** in one room.
+
+## The 3D place
+
+The entrance page is written with three.js. Its code is in `web/`. Build it with `npm install && npm run build`.

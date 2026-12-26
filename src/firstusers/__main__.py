@@ -1,4 +1,4 @@
-"""python -m firstusers run        rebuild results/ and docs/index.html from data/"""
+"""python -m firstusers run        rebuild results/ and docs/tool/index.html from data/"""
 
 import argparse
 import json
@@ -48,7 +48,7 @@ def run(root: Path) -> dict:
     stops.to_csv(results / "stops.csv", index=False)
     draws.round(4).to_csv(results / "simulation.csv", index=False)
     (results / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
-    site.write_page(root / "docs" / "index.html", site.page_data(pockets, places, lines, network, cfg, summary))
+    site.write_page(root / "docs" / "tool" / "index.html", site.page_data(pockets, places, lines, network, cfg, summary))
     log.info("%s stops over %s weekends; page written", len(stops), summary["plan"]["weekends"])
     return summary
 
