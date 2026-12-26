@@ -1,5 +1,7 @@
 # First 1,000 car owners
 
+> **Where does an app meet its first 1,000 users?** 78 stops over 20 weekends. Turnout matters more than the place.
+
 **Where could a new car-owner app meet its first 1,000 users in Bengaluru, and what has to be true for that to work?**
 
 A go-to-market planner built on real map data, with a page you can drive.
@@ -87,3 +89,5 @@ The tests cover the data checks, road network, planning rules, simulation and th
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Details are in [`data/README.md`](data/README.md). Code: [MIT](LICENSE).
 
 An independent project, not connected to CarQ.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
